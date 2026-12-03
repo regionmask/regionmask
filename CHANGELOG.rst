@@ -52,6 +52,8 @@ New regions
 Bug Fixes
 ~~~~~~~~~
 
+- When inferring longitude wrapping fails on region polygons, the error now identifies the polygon bounds and explains when to check the coordinate reference system (:issue:`595`).
+
 Docs
 ~~~~
 
