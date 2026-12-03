@@ -451,3 +451,24 @@ def test_mask_use_cf_mask_3D(geodataframe_clean, use_cf) -> None:
     expected = expected_mask_3D(drop=True, lon_name="longitude", lat_name="latitude")
     expected = expected.drop_vars(["names", "abbrevs"])
     xr.testing.assert_equal(result, expected)
+
+
+@pytest.mark.parametrize(
+    "mask, expected", [(mask_geopandas, 0), (mask_3D_geopandas, True)]
+)
+def test_projected_polygon_wrap_error_identifies_polygon_bounds(mask, expected):
+    geographic = gp.GeoDataFrame(geometry=[shapely.box(-2, 5, 2, 8)], crs=4326)
+    projected = geographic.to_crs(3857)
+
+    with pytest.raises(ValueError, match="region polygon bounds.*CRS"):
+        mask(projected, [-1, 0, 1], [6, 7])
+
+    geographic_result = mask(geographic, [-1, 0, 1], [6, 7])
+    assert geographic_result.size == 6
+    assert (geographic_result == expected).all()
+
+    minx, miny, maxx, maxy = projected.total_bounds
+    x = np.linspace(minx, maxx, 5)[1:-1]
+    y = np.linspace(miny, maxy, 4)[1:-1]
+    planar_result = mask(projected, x, y, wrap_lon=False)
+    np.testing.assert_array_equal(planar_result, geographic_result)
