@@ -44,6 +44,7 @@ Enhancements
   to `mask` functions now raises a more informative error  (:pull:`685`).
 - More typing, including parameters (:pull:`602`, :pull:`664`).
 - Add python 3.14 to list of supported versions (:pull:`660`).
+- Add python 3.15 to list of supported versions (:pull:`688`).
 
 Deprecations
 ~~~~~~~~~~~~
