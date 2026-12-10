@@ -330,7 +330,9 @@ def _mask_3D_frac_approx(
         mask[:, -1] = e2
 
     if backend == "rasterize_flip":
-        mask = np.concatenate((mask[..., -split_point:], mask[..., :-split_point]), axis=-1)
+        mask = np.concatenate(
+            (mask[..., -split_point:], mask[..., :-split_point]), axis=-1
+        )
 
     mask = _mask_to_dataarray(mask, lon_, lat_)
 
