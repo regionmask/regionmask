@@ -311,7 +311,7 @@ class Regions:
         """if the regions extend from -180 to 180"""
         lon_min, __, lon_max, __ = self.bounds_global
 
-        return _is_180(lon_min, lon_max)
+        return _is_180(lon_min, lon_max, what="region polygon(s)")
 
     @property
     def lon_360(self) -> bool:

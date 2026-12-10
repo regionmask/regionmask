@@ -197,18 +197,13 @@ def _mask(
     wrap_lon_: Literal[180, 360] | bool
     if wrap_lon is None:
 
-        lon_bounds = _total_bounds(polygons)[::2]
+        lon_min, lon_max = _total_bounds(polygons)[::2]
 
-        regions_is_180 = _is_180(
-            *lon_bounds,
-            msg_add=(
-                "These values come from the region polygon bounds, not the grid. "
-                "Check that the polygons and grid coordinates use the same CRS. "
-                "For a longitude/latitude grid, reproject projected polygons to a "
-                "matching geographic CRS before masking. Set `wrap_lon=False` to "
-                "skip this check if both already use the same planar CRS."
-            ),
+        msg = (
+            "\n- check that the polygons and grid coordinates use the same CRS (and potentially reproject one or the other)"
+            "\n- set `wrap_lon=False` to skip this check"
         )
+        regions_is_180 = _is_180(lon_min, lon_max, what="region polygon(s)", msg=msg)
 
         wrap_lon_ = 180 if regions_is_180 else 360
     else:

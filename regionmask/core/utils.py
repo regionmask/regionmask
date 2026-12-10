@@ -96,7 +96,7 @@ def _wrapAngle(
     if wrap_lon is True:
         mn, mx = np.nanmin(lon_), np.nanmax(lon_)
         msg = "Cannot infer the transformation."
-        wrap_lon = 360 if _is_180(mn, mx, msg_add=msg) else 180
+        wrap_lon = 360 if _is_180(mn, mx, what="lon coords", msg=msg) else 180
 
     if wrap_lon == 180:
         lon_ = _wrapAngle180(lon_)
@@ -112,13 +112,24 @@ def _wrapAngle(
     return lon_
 
 
-def _is_180(lon_min: float, lon_max: float, *, msg_add: str = "") -> bool:
+def _is_180(
+    lon_min: float, lon_max: float, *, what: str, msg: str | None = None
+) -> bool:
 
     lon_min = np.round(lon_min, 6)
     lon_max = np.round(lon_max, 6)
 
     if (lon_min < 0) and (lon_max > 180):
-        msg = f"lon has data that is larger than 180 and smaller than 0. {msg_add}"
+
+        mn = f"{lon_min:0.2f}".rstrip("0").rstrip(".")
+        mx = f"{lon_max:0.2f}".rstrip("0").rstrip(".")
+        msg = "" if msg is None else msg
+
+        msg = (
+            f"The bounds of the {what} range from {mn} to {mx},"
+            f" which fits neither the [-180, 180] nor the [0, 360] convention. {msg}"
+        )
+
         raise ValueError(msg)
 
     return lon_max <= 180
