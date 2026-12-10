@@ -562,7 +562,8 @@ def _mask_to_dataarray(
 ) -> xr.DataArray:
 
     if sum(isinstance(c, xr.DataArray) for c in (lon, lat)) == 1:
-        raise ValueError("Cannot handle coordinates with mixed types!")
+        lon_lat_is = f"'lon' is `{type(lon)}` but 'lat' is `{type(lat)}`"
+        raise ValueError(f"Cannot handle coordinates with mixed types! {lon_lat_is}")
 
     if not isinstance(lon, xr.DataArray) or not isinstance(lat, xr.DataArray):
         lon, lat = _numpy_coords_to_dataarray(lon, lat)
