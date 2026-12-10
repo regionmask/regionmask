@@ -142,7 +142,26 @@ def test_mask_percentage() -> None:
     xr.testing.assert_allclose(result, expected)
 
 
-def test_mask_percentage_poly() -> None:
+@pytest.mark.parametrize("box", ((5, 5, 62, 30), (10, 15, 120, 22), (0, 5, 360, 30)))
+def test_mask_percentage_flipped(box) -> None:
+    # assert flipped coords yield the same result as sorted
+
+    lon_sorted = np.arange(0.5, 360, 5.0)
+    lon_flippd = np.hstack((lon_sorted[30:], lon_sorted[:30]))
+    # lon_flippd = ((lon_sorted + 180) % 360) - 180
+
+    lat = np.arange(0, 45, 2.0)
+    r = shapely.geometry.box(*box)
+
+    r = regionmask.Regions([r])
+
+    result_sorted = r.mask_3D_frac_approx(lon_sorted, lat)
+    result_flippd = r.mask_3D_frac_approx(lon_flippd, lat).sortby("lon")
+
+    xr.testing.assert_equal(result_sorted, result_flippd)
+
+
+def test_mask_percentage_max_error() -> None:
 
     lon = np.array([10, 20])
     lat = np.array([10, 20])
