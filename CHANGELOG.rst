@@ -54,6 +54,9 @@ New regions
 Bug Fixes
 ~~~~~~~~~
 
+- Fix wrong mask with certain non-monotonic longitude coordinates in :py:meth:`Regions.mask_3D_frac_approx`
+  (:issue:`684`, :pull:`687`).
+
 Docs
 ~~~~
 
