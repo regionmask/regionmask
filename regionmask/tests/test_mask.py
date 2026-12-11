@@ -256,7 +256,7 @@ def test_wrap_lon_error_wrap_lon(meth) -> None:
     lon = np.arange(-180, 360, 2.5)
     lat = np.arange(10, 1, -3)
 
-    with pytest.raises(ValueError, match="set `wrap_lon=False` to skip this check."):
+    with pytest.raises(ValueError, match="set `wrap_lon=False` to skip this check"):
         getattr(r, meth)(lon, lat)
 
 

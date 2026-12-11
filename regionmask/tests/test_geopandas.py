@@ -393,7 +393,7 @@ def test_wrap_lon_maybe_error(func) -> None:
     np.testing.assert_equal(lon, mask.lon)
     np.testing.assert_equal(lat, mask.lat)
 
-    with pytest.raises(ValueError, match="set `wrap_lon=False` to skip this check."):
+    with pytest.raises(ValueError, match="set `wrap_lon=False` to skip this check"):
         func(gs, lon, lat)
 
 
