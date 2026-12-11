@@ -300,6 +300,10 @@ def _mask_3D_frac_approx(
     if np.nanmin(lat_arr) < -90 or np.nanmax(lat_arr) > 90:
         raise InvalidCoordsError("lat must be between -90 and +90")
 
+    if backend == "rasterize_flip":
+        split_point = _find_splitpoint(lon_arr)
+        lon_arr = np.hstack((lon_arr[split_point:], lon_arr[:split_point]))
+
     lon_sampled, lat_sampled = _sample_coords(lon_arr), _sample_coords(lat_arr)
 
     ds_sampled = xr.Dataset(coords={"lon": lon_sampled, "lat": lat_sampled})
@@ -326,6 +330,11 @@ def _mask_3D_frac_approx(
 
         mask[:, 0] = e1
         mask[:, -1] = e2
+
+    if backend == "rasterize_flip":
+        mask = np.concatenate(
+            (mask[..., -split_point:], mask[..., :-split_point]), axis=-1
+        )
 
     mask = _mask_to_dataarray(mask, lon_, lat_)
 

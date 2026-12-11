@@ -44,6 +44,7 @@ Enhancements
   to `mask` functions now raises a more informative error  (:pull:`685`).
 - More typing, including parameters (:pull:`602`, :pull:`664`).
 - Add python 3.14 to list of supported versions (:pull:`660`).
+- Add python 3.15 to list of supported versions (:pull:`688`).
 
 Deprecations
 ~~~~~~~~~~~~
@@ -54,7 +55,10 @@ New regions
 Bug Fixes
 ~~~~~~~~~
 
-- When inferring longitude wrapping fails on region polygons, the error now identifies the polygon bounds and explains when to check the coordinate reference system (:issue:`595`).
+- When inferring longitude wrapping fails on region polygons, the error now identifies the polygon bounds
+  and explains when to check the coordinate reference system (:issue:`595`).
+- Fix wrong mask with certain non-monotonic longitude coordinates in :py:meth:`Regions.mask_3D_frac_approx`
+  (:issue:`684`, :pull:`687`).
 
 Docs
 ~~~~
