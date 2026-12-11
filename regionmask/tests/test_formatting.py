@@ -1,3 +1,5 @@
+import pandas as pd
+
 from regionmask.core import formatting
 from regionmask.defined_regions import srex
 
@@ -34,6 +36,20 @@ Regions:
 [26 regions]"""
 
     assert result == expected
+
+
+def test_repr_html() -> None:
+    with pd.option_context("display.notebook_repr_html", True, "display.max_rows", 4):
+        html = srex._repr_html_()
+        assert html == srex.to_dataframe()._repr_html_()
+        assert html is not None
+        assert "Alaska/N.W. Canada" in html
+        assert "W. North America" not in html
+
+
+def test_repr_html_disabled() -> None:
+    with pd.option_context("display.notebook_repr_html", False):
+        assert srex._repr_html_() is None
 
 
 def test_display_metadata() -> None:

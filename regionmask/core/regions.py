@@ -348,6 +348,9 @@ class Regions:
 
         return self._display(max_rows=max_rows)
 
+    def _repr_html_(self) -> str | None:
+        return self.to_dataframe()._repr_html_()
+
     def mask(
         self,
         lon_or_obj: np.typing.ArrayLike | xr.DataArray | xr.Dataset,
