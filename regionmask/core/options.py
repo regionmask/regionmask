@@ -42,7 +42,8 @@ class set_options:
     Parameters
     ----------
     display_max_rows : int, default: 10
-        Maximum display rows.
+        Maximum number of rows in the text representation. Pandas display options
+        control the HTML representation.
     cache_dir : str | pathlib.Path
         Location of the cache directory. If None uses the default cache location of
         your operating system. For unix-like this would be '~/.cache/regionmask'.
