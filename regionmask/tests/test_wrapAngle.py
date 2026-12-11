@@ -68,7 +68,9 @@ def test_wrapAngle() -> None:
 
     np.testing.assert_equal(result, expected)
 
-    with pytest.raises(ValueError, match="larger than 180 and smaller than 0"):
+    with pytest.raises(
+        ValueError, match="The bounds of the lon coords range from -1 to 181"
+    ):
         _wrapAngle([-1, 181])
 
     with pytest.raises(ValueError, match="There are equal longitude coordinates"):

@@ -55,6 +55,9 @@ New regions
 Bug Fixes
 ~~~~~~~~~
 
+- When inferring longitude wrapping fails on region polygons, the error now identifies the polygon bounds
+  and explains when to check the coordinate reference system (:issue:`595`).
+  By `sanda-tt <https://github.com/sanda-tt>`_.
 - Fix wrong mask with certain non-monotonic longitude coordinates in :py:meth:`Regions.mask_3D_frac_approx`
   (:issue:`684`, :pull:`687`).
 

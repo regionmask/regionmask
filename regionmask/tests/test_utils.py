@@ -80,18 +80,17 @@ def test_sanitize_names_abbrevs_unequal_length() -> None:
 
 def test_is_180() -> None:
 
-    assert _is_180(-180, 180)
-    assert not _is_180(0, 180.1)
-    assert not _is_180(0, 180.01)
+    assert _is_180(-180, 180, what="")
+    assert not _is_180(0, 180.1, what="")
+    assert not _is_180(0, 180.01, what="")
 
     # allow for small rounding errors
-    assert _is_180(-180.0000002, 180.0000002)
+    assert _is_180(-180.0000002, 180.0000002, what="")
 
-    with pytest.raises(ValueError, match="lon has data that is larger than 180"):
-        _is_180(-1, 181)
-
-    with pytest.raises(ValueError, match="and smaller than 0. Additional text."):
-        _is_180(-1, 181, msg_add="Additional text.")
+    with pytest.raises(
+        ValueError, match="The bounds of the lon coords range from -1 to 181"
+    ):
+        _is_180(-1, 181, what="lon coords")
 
 
 @pytest.mark.parametrize("lon_vals", [(-161, -29, 2), (-180, 181, 2)])
