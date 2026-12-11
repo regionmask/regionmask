@@ -200,7 +200,7 @@ def _mask(
         lon_min, lon_max = _total_bounds(polygons)[::2]
 
         msg = (
-            "\n- check that the polygons and grid coordinates use the same CRS (and potentially reproject one or the other)"
+            "\n- ensure polygons and grid coordinates use the same CRS (and potentially reproject one or the other)"
             "\n- set `wrap_lon=False` to skip this check"
         )
         regions_is_180 = _is_180(lon_min, lon_max, what="region polygon(s)", msg=msg)
