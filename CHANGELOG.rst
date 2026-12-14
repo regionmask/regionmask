@@ -39,6 +39,8 @@ Breaking Changes
 Enhancements
 ~~~~~~~~~~~~
 
+- In notebooks, :py:class:`Regions` displays region numbers, abbreviations, and names
+  as a pandas HTML table (:issue:`607`).
 - Passing a wrong type to `mask` functions now raises a more informative error  (:pull:`663`).
 - Passing different types of coordinates (e.g. ``DataArray`` vs. ``ndarray``)
   to `mask` functions now raises a more informative error  (:pull:`685`).
