@@ -172,6 +172,14 @@ def test_from_geopandas_column_missing(geodataframe_clean, arg) -> None:
         from_geopandas(geodataframe_clean, **kwargs)  # type: ignore[arg-type]
 
 
+def test_from_geopandas_duplicated_index_error(geodataframe_clean) -> None:
+
+    df = pd.concat([geodataframe_clean, geodataframe_clean])
+
+    with pytest.raises(ValueError, match="'numbers' cannot contain duplicate values"):
+        from_geopandas(df)
+
+
 series_duplicates = pd.Series([1, 1, 2, 3, 4])
 series_unique = pd.Series(list(np.arange(2, 5)))
 
@@ -216,6 +224,15 @@ def test_enumerate_duplicates() -> None:
 
     result = _enumerate_duplicates(data, keep="last")
     expected = pd.Series(["a0", "a", "b"])
+    pd.testing.assert_series_equal(result, expected)
+
+
+def test_enumerate_duplicates_duplicated_index() -> None:
+
+    data = pd.Series(["a", "a", "b"], index=[0, 0, 0])
+
+    result = _enumerate_duplicates(data)
+    expected = pd.Series(["a0", "a1", "b"], index=[0, 0, 0])
     pd.testing.assert_series_equal(result, expected)
 
 

@@ -42,9 +42,10 @@ def _enumerate_duplicates(series, keep=False):
     sel = series.duplicated(keep)
     duplicates = series.loc[sel]
 
-    cumcount = duplicates.groupby(duplicates).cumcount().astype(str)
+    suffix = np.full(len(series), "", dtype=object)
+    suffix[sel] = duplicates.groupby(duplicates).cumcount().astype(str)
 
-    return series.str.cat(cumcount, na_rep="", join="left")
+    return series.str.cat(suffix, na_rep="")
 
 
 def _construct_abbrevs(geodataframe: gp.GeoDataFrame, names: str | None) -> pd.Series:
