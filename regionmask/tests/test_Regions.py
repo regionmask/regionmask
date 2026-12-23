@@ -323,6 +323,12 @@ def test_error_on_non_numeric(numbers) -> None:
         Regions(poly, numbers)
 
 
+def test_error_on_duplicate_numbers() -> None:
+
+    with pytest.raises(ValueError, match="'numbers' cannot contain duplicate values"):
+        Regions(poly, [1, 1])
+
+
 def test_regions_sorted() -> None:
 
     numbers = [3, 1, 2]

@@ -142,6 +142,9 @@ class Regions:
         if not _is_numeric(numbers):
             raise ValueError("'numbers' must be numeric")
 
+        if len(np.unique(numbers)) != len(numbers):
+            raise ValueError("'numbers' cannot contain duplicate values")
+
         outlines = _maybe_to_dict(numbers, outlines)
 
         names = _sanitize_names_abbrevs(numbers, names, "Region")

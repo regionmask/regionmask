@@ -60,6 +60,9 @@ Bug Fixes
   By `sanda-tt <https://github.com/sanda-tt>`_.
 - Fix wrong mask with certain non-monotonic longitude coordinates in :py:meth:`Regions.mask_3D_frac_approx`
   (:issue:`684`, :pull:`687`).
+- Creating :py:class:`Regions` with duplicated numbers now raises an error. Before, regions were silently
+  dropped, e.g. by :py:func:`from_geopandas` on a ``GeoDataFrame`` with a duplicated index
+  (:issue:`690`, :pull:`691`).
 
 Docs
 ~~~~
