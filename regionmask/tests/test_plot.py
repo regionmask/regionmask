@@ -471,6 +471,48 @@ def test_plot_line_prop(plotfunc) -> None:
         np.testing.assert_equal(collection.get_color(), mpl.colors.to_rgba_array("g"))
 
 
+@requires_matplotlib
+@pytest.mark.parametrize("plotfunc", PLOTFUNCS)
+@pytest.mark.parametrize(
+    "line_kws, expected",
+    [
+        (None, "round"),
+        ({"linestyle": "-"}, "round"),
+        ({"linestyle": "--"}, None),
+        ({"capstyle": "butt"}, "butt"),
+    ],
+)
+def test_plot_line_capstyle(plotfunc, line_kws, expected) -> None:
+
+    func = getattr(r1, plotfunc)
+
+    with figure_context():
+        ax = func(line_kws=line_kws, **maybe_no_coastlines(plotfunc))
+
+        assert ax.collections[0].get_capstyle() == expected
+
+
+@requires_matplotlib
+def test_plot_outline_closed() -> None:
+    # the start and end point of the outline is at the lower left corner
+
+    region = Regions([outl1])
+
+    with figure_context(figsize=(2, 2), dpi=100) as f:
+        ax = f.add_axes((0, 0, 1, 1))
+        region.plot_regions(ax=ax, add_label=False, line_kws={"lw": 20, "color": "k"})
+        ax.set(xlim=(-0.5, 1.5), ylim=(-0.5, 1.5))
+        ax.set_axis_off()
+
+        f.canvas.draw()
+        image = np.asarray(f.canvas.buffer_rgba())[..., 0]
+
+    # The corners are at pixel 50 and 150 and the line is 28 pixels wide. Check a pixel
+    # diagonally outside of each corner - it is only drawn if the corner is closed.
+    corners = image[np.ix_([42, 157], [42, 157])]
+    np.testing.assert_equal(corners, 0)
+
+
 # -----------------------------------------------------------------------------
 
 

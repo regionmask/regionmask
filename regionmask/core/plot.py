@@ -59,6 +59,13 @@ def _draw_poly(ax, polygons, tolerance=None, **kwargs) -> None:
     color = kwargs.pop("color", "0.1")
 
     lc = LineCollection(coords, color=color, **kwargs)
+
+    # The default (butt) caps leave a notch where the start and end of an outline meet.
+    # Not for dashed lines: round caps are added to each dash, which shortens the gaps.
+    is_solid = lc.get_linestyle() == [(0, None)]
+    if is_solid and lc.get_capstyle() is None:
+        lc.set_capstyle("round")
+
     ax.add_collection(lc)
     ax.autoscale_view()
 
