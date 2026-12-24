@@ -60,6 +60,8 @@ Bug Fixes
   By `sanda-tt <https://github.com/sanda-tt>`_.
 - Fix wrong mask with certain non-monotonic longitude coordinates in :py:meth:`Regions.mask_3D_frac_approx`
   (:issue:`684`, :pull:`687`).
+- Close the outline of regions at their start and end point in :py:meth:`Regions.plot` and
+  :py:meth:`Regions.plot_regions` (:issue:`317`).
 
 Docs
 ~~~~
